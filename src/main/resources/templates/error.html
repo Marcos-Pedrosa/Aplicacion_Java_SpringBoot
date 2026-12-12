@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main>
+    <div class="page-header">
+        <h1>Algo ha ido mal</h1>
+    </div>
+    <section class="card">
+        <p>Error <span th:text="${status}">500</span>. Inténtalo de nuevo o vuelve al inicio.</p>
+        <a class="button" th:href="@{/}">Volver al inicio</a>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main>
+    <div class="page-header">
+        <div>
+            <h1>Inicio</h1>
+            <p class="muted">Gestión de artículos y consulta de Pokémon.</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <section class="card">
+            <h2>Artículos</h2>
+            <p class="muted">Consulta el inventario y da de alta, edita o elimina artículos.</p>
+            <a class="button" th:href="@{/articulo/lista}">Ir al inventario</a>
+        </section>
+
+        <section class="card">
+            <h2>Buscar un Pokémon</h2>
+            <p class="muted">Datos de la PokéAPI. Prueba con «pikachu» o «charizard».</p>
+            <form class="search" th:action="@{/pokemon/buscar}" method="get">
+                <input type="text" name="nombre" placeholder="Nombre del Pokémon" required>
+                <button type="submit">Buscar</button>
+            </form>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

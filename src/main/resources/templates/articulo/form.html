@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${titulo})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main>
+    <div class="page-header">
+        <div>
+            <h1 th:text="${articulo.id == null} ? 'Nuevo artículo' : 'Editar artículo'">Artículo</h1>
+            <p class="muted">Todos los campos son obligatorios.</p>
+        </div>
+    </div>
+
+    <form class="card" th:action="@{/articulo/form}" th:object="${articulo}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="form-grid">
+            <div class="field full">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" maxlength="100" required>
+                <p class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+            </div>
+
+            <div class="field">
+                <label for="cantidad">Cantidad</label>
+                <input type="number" th:field="*{cantidad}" min="0" step="1" required>
+                <p class="error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></p>
+            </div>
+
+            <div class="field">
+                <label for="precio">Precio (€)</label>
+                <input type="number" th:field="*{precio}" min="0" step="0.01" required>
+                <p class="error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></p>
+            </div>
+
+            <div class="field full checkbox">
+                <input type="checkbox" th:field="*{enstock}">
+                <label th:for="${#ids.prev('enstock')}">Disponible en stock</label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" th:text="${articulo.id == null} ? 'Crear artículo' : 'Guardar cambios'">Guardar</button>
+            <a class="button secondary" th:href="@{/articulo/lista}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

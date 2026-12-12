@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pokémon')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main>
+    <div class="page-header">
+        <div>
+            <h1>Ficha de Pokémon</h1>
+            <p class="muted">Datos obtenidos de la PokéAPI</p>
+        </div>
+        <a class="button secondary" th:href="@{/}">Buscar otro</a>
+    </div>
+
+    <p class="flash warn" th:if="${error}" th:text="${error}"></p>
+
+    <section class="card pokemon" th:if="${pokemon != null}">
+        <img th:if="${pokemon.imagen != null}" th:src="${pokemon.imagen}" th:alt="${pokemon.name}">
+        <dl class="details">
+            <dt>Nombre</dt>
+            <dd th:text="${#strings.capitalize(pokemon.name)}"></dd>
+            <dt>Número</dt>
+            <dd th:text="${pokemon.id}"></dd>
+            <dt>Tipo</dt>
+            <dd th:text="${pokemon.tiposTexto}"></dd>
+            <dt>Altura</dt>
+            <dd th:text="${pokemon.alturaMetros} + ' m'"></dd>
+            <dt>Peso</dt>
+            <dd th:text="${pokemon.pesoKg} + ' kg'"></dd>
+        </dl>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

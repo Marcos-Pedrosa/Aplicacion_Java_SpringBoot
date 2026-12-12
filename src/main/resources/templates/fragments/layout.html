@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Panel de inventario'">Panel de inventario</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header class="nav" th:fragment="nav">
+        <a class="brand" th:href="@{/}">Panel de inventario</a>
+        <a th:href="@{/articulo/lista}">Artículos</a>
+        <a th:href="@{/}">Pokémon</a>
+    </header>
+    <footer class="footer" th:fragment="footer">
+        Proyecto de prácticas · Spring Boot y Thymeleaf
+    </footer>
+</body>
+</html>
